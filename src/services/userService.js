@@ -1,12 +1,20 @@
 import axiosClient from './axiosConfig'
 
 const userService = {
-    register: async (email, password) => {
-        return axiosClient.post('/user/register', { email, password })
+    register: async (data) => {
+        return axiosClient.post('/user/register', data)
     },
 
-    login: async (email, password) => {
-        return axiosClient.post('/user/login', { email, password })
+    login: async (data) => {
+        return axiosClient.post('/user/login', data)
+    },
+
+    getProfile: async () => {
+        return axiosClient.get('/user/profile')
+    },
+
+    refreshToken: async (token) => {
+        return axiosClient.post('/user/refresh', { token })
     },
 }
 
